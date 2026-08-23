@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "library-storage"
+version = "1.0.0"
+description = "Ceph-backed object storage with zero-downtime live data migration for the Library Management System (Project 17860)."
+readme = "library_storage/README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+ceph = ["boto3>=1.26"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+library-migrate = "library_storage.cli:main"
+
+[tool.setuptools]
+packages = ["library_storage", "library_storage.backends", "library_storage.migration"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

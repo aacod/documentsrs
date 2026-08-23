@@ -1,0 +1,7 @@
+# Runtime dependency for the Ceph RADOS Gateway (S3) backend only.
+# The core engine, local/in-memory backends, and the full test suite work
+# without it.
+boto3>=1.26
+
+# Dev/test
+pytest>=7.0
